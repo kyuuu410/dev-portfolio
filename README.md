@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dev Portfolio
 
-## Getting Started
+이 프로젝트는 개발자 포트폴리오를 위한 웹 애플리케이션입니다. Next.js, Tailwind CSS, Prisma 등을 사용하여 구축되었습니다.
 
-First, run the development server:
+## 주요 기능
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+*   **사용자 인증**: NextAuth.js를 이용한 회원가입 및 로그인 기능 (`src/app/signup`)
+*   **프로젝트 관리**: 포트폴리오 프로젝트 관리 기능 (`src/app/project`)
+*   **반응형 디자인**: Tailwind CSS를 활용한 모바일 친화적인 UI
+*   **데이터베이스 연동**: Prisma를 통한 데이터 관리
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 기술 스택
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+*   **Framework**: Next.js 14
+*   **Language**: TypeScript
+*   **Styling**: Tailwind CSS, Radix UI, Framer Motion
+*   **Database**: Prisma
+*   **Authentication**: NextAuth.js
+*   **Icons**: Lucide React
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 시작하기
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1.  저장소 클론:
+    ```bash
+    git clone https://github.com/kyuuu410/dev-portfolio.git
+    ```
+2.  의존성 설치:
+    ```bash
+    npm install
+    ```
+3.  개발 서버 실행:
+    ```bash
+    npm run dev
+    ```

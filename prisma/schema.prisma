@@ -1,0 +1,73 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(uuid())
+  username  String    @unique
+  password  String    // Hashed password
+  avatar    String?
+  bio       String?
+  
+  projects  Project[]
+  comments  Comment[]
+  likes     Like[]
+  
+  createdAt DateTime  @default(now())
+}
+
+// Project Model
+model Project {
+  id          String    @id @default(uuid())
+  title       String
+  description String    @db.Text
+  thumbnail   String?
+  demoUrl     String?
+  repoUrl     String?
+  techStack   Json      // Stored as JSON array ["React", "Next.js"]
+  views       Int       @default(0)
+  
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  
+  comments    Comment[]
+  likes       Like[]
+  
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+// Comment Model
+model Comment {
+  id        String   @id @default(uuid())
+  content   String   @db.Text
+  
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id])
+  
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  
+  createdAt DateTime @default(now())
+}
+
+// Like Model (Many-to-Many relationship with extra metadata if needed)
+model Like {
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id])
+  
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  
+  createdAt DateTime @default(now())
+
+  @@id([projectId, userId]) // Composite PK to prevent duplicate likes
+}
